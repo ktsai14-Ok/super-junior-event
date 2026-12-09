@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江南咖啡 × Say Cheese｜SJ 20週年展《SUPER RECORDS》周邊盲抽</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Canvas Confetti 慶祝彩帶效果 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #13469E 0%, #0A2558 60%, #061533 100%);
+            min-height: 100vh;
+            color: #F8F5EE;
+            overflow-x: hidden;
+        }
+
+        /* 寶藍與奶油金質感卡片 */
+        .cream-card {
+            background-color: #FAF6EE;
+            color: #0F2952;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        /* 抽獎盒跳動動畫 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        /* 抽獎搖晃動畫 */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg) scale(1.05); }
+            20% { transform: rotate(-12deg) scale(1.1); }
+            40% { transform: rotate(12deg) scale(1.1); }
+            60% { transform: rotate(-10deg) scale(1.1); }
+            80% { transform: rotate(10deg) scale(1.1); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out infinite;
+        }
+
+        /* 中獎彈出動畫 */
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            75% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* 黑膠唱片緩慢旋轉 */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 12s linear infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
+
+    <!-- 頂部品牌與活動標題 -->
+    <header class="w-full max-w-md text-center pt-2 pb-4 relative">
+        <!-- 後台庫存設定按鈕 (方便店員調整數量) -->
+        <button onclick="openSettingsModal()" title="店員庫存設定" class="absolute right-0 top-2 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition backdrop-blur-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider text-blue-100 mb-3 backdrop-blur-sm border border-white/20">
+            <span>💙 E.L.F. 專屬限定</span>
+            <span>•</span>
+            <span>12月聖誕回饋</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-md leading-tight">
+            SJ 20週年展《SUPER RECORDS》<br>
+            <span class="text-amber-300">絕版官方周邊盲抽</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-blue-100/90 mt-2 font-medium">
+            韓國好友特別支援・全數展場正版貨・絕不轉賣
+        </p>
+    </header>
+
+    <!-- 主抽獎互動卡片區 -->
+    <main class="w-full max-w-md my-auto">
+        <div class="cream-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+            <!-- 裝飾角落緞帶感 -->
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0F52BA]/10 text-[#0F52BA]">
+                    江南咖啡 × Say Cheese
+                </span>
+                <span id="total-remaining-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-800">
+                    剩餘總數：-- 份
+                </span>
+            </div>
+
+            <!-- 狀態一：待機抽獎畫面 -->
+            <div id="stage-ready" class="text-center py-4">
+                <div class="relative w-44 h-44 mx-auto mb-5 flex items-center justify-center">
+                    <!-- 背景光暈 -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#0F52BA]/20 to-amber-400/20 rounded-full blur-xl"></div>
+                    <!-- 專屬寶藍盲盒 SVG 插畫 -->
+                    <div id="mystery-box" class="relative z-10 animate-float cursor-pointer" onclick="startDraw()">
+                        <svg viewBox="0 0 200 200" class="w-40 h-40 drop-shadow-xl">
+                            <!-- 盒子主體 -->
+                            <rect x="35" y="75" width="130" height="100" rx="16" fill="#0F52BA" />
+                            <rect x="35" y="75" width="130" height="100" rx="16" fill="url(#boxGrad)" />
+                            <!-- 盒子陰影面 -->
+                            <path d="M35 95 H165 V110 H35 Z" fill="#082E6B" opacity="0.4"/>
+                            <!-- 盒蓋 -->
+                            <rect x="25" y="52" width="150" height="32" rx="10" fill="#1864DB" />
+                            <!-- 奶油金緞帶 -->
+                            <rect x="90" y="52" width="20" height="123" fill="#F3D078" />
+                            <rect x="25" y="62" width="150" height="12" fill="#F3D078" />
+                            <!-- 蝴蝶結 -->
+                            <path d="M100 52 C75 22, 48 42, 90 52 Z" fill="#F3D078" />
+                            <path d="M100 52 C125 22, 152 42, 110 52 Z" fill="#F3D078" />
+                            <circle cx="100" cy="52" r="8" fill="#D9A738" />
+                            <!-- 問號與星星點綴 -->
+                            <text x="62" y="142" fill="#FAF6EE" font-size="28" font-weight="900" opacity="0.9">?</text>
+                            <text x="122" y="142" fill="#FAF6EE" font-size="28" font-weight="900" opacity="0.9">?</text>
+                            <circle cx="45" cy="32" r="4" fill="#F3D078" />
+                            <circle cx="158" cy="36" r="3" fill="#0F52BA" />
+                            <defs>
+                                <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#1E6CE8" stop-opacity="0.4"/>
+                                    <stop offset="100%" stop-color="#072557" stop-opacity="0.6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-extrabold text-[#0A2558] mb-1">
+                    點購【飲品 ＋ 切片芝士蛋糕】
+                </h2>
+                <p class="text-sm text-slate-600 mb-6">
+                    結帳時出示追蹤畫面，點擊下方按鈕立即盲抽！
+                </p>
+
+                <button id="draw-btn" onclick="startDraw()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#0F52BA] to-[#1D6CE0] hover:from-[#0C4296] hover:to-[#1659BD] active:scale-[0.98] text-white font-bold text-lg shadow-lg shadow-blue-900/30 transition-all flex items-center justify-center gap-2">
+                    <span>✨ 立即開啟寶藍盲盒</span>
+                </button>
+            </div>
+
+            <!-- 狀態二：抽獎結果揭曉畫面 -->
+            <div id="stage-result" class="hidden text-center py-2 animate-pop-in">
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-3">
+                    🎉 恭喜獲得官方正版周邊！
+                </div>
+
+                <!-- 獎品專屬視覺圖示容器 -->
+                <div id="result-visual" class="w-40 h-40 mx-auto mb-4 rounded-2xl bg-gradient-to-b from-[#0F52BA]/10 to-[#0F52BA]/5 border-2 border-[#0F52BA]/20 flex items-center justify-center p-4 shadow-inner">
+                    <!-- 動態注入 SVG 圖示 -->
+                </div>
+
+                <h3 id="result-title" class="text-2xl font-black text-[#0F52BA] mb-1">
+                    獎品名稱
+                </h3>
+                <p id="result-subtitle" class="text-xs font-semibold text-slate-500 mb-3">
+                    SUPER RECORDS 官方展場商品
+                </p>
+                <p id="result-desc" class="text-sm text-slate-700 bg-white/80 rounded-xl p-3 mb-5 border border-slate-200/80">
+                    獎品說明文字
+                </p>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-5 text-xs text-[#0F52BA] font-medium">
+                    📸 請將此畫面出示給門市夥伴兌換實體周邊！<br>
+                    <span id="ticket-info" class="text-[11px] text-slate-500 mt-1 block"></span>
+                </div>
+
+                <div class="text-xs text-slate-400 py-2">
+                    已完成本支手機的抽獎資格（每支手機限抽一次）
+                </div>
+            </div>
+
+            <!-- 分隔線 -->
+            <div class="border-t border-slate-200/80 my-6"></div>
+
+            <!-- 獎池一覽表（即時顯示四款圖片中的周邊與剩餘數） -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        本次盲抽官方獎池（全隨機不挑款）
+                    </h3>
+                    <button onclick="openHistoryModal()" class="text-xs font-semibold text-[#0F52BA] hover:underline">
+                        查看抽獎紀錄
+                    </button>
+                </div>
+                <div id="prize-pool-grid" class="grid grid-cols-2 gap-2.5">
+                    <!-- 由 JavaScript 動態渲染 4 項周邊 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部門市資訊與規則 -->
+    <footer class="w-full max-w-md text-center pt-5 pb-2 text-xs text-blue-100/80 space-y-1.5">
+        <p class="font-semibold text-white">
+            歡迎帶上你的本命小卡來店裡拍美照、喝下午茶 ☕🍰
+        </p>
+        <p>
+            📍 江南咖啡 × Say Cheese｜新北市林口區文化一路近竹林山寺
+        </p>
+        <p class="text-[11px] text-amber-200/90">
+            ⚠️ 周邊採全隨機盲抽，恕不挑成員與款式，每人限抽一次。
+        </p>
+    </footer>
+
+    <!-- 自訂提示訊息框 (取代 alert) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-medium border border-white/15 backdrop-blur-md transition-all">
+        <span id="toast-msg">提示訊息</span>
+    </div>
+
+    <!-- 店員庫存設定 Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-black text-[#0F2952]">⚙️ 門市周邊庫存管理</h3>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">
+                請依店內實際剩餘數量調整，系統將依照剩餘比例進行公平盲抽（數量為 0 時不會被抽出）。
+            </p>
+            <div id="settings-list" class="space-y-3 mb-6">
+                <!-- 動態產生庫存調整欄位 -->
+            </div>
+            <div class="flex gap-2">
+                <button onclick="resetDefaultStock()" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50">
+                    恢復預設值
+                </button>
+                <button onclick="saveSettings()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#0F52BA] text-white text-xs font-bold hover:bg-[#0C4296]">
+                    儲存庫存設定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 抽獎紀錄 Modal -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl w-full max-w-sm p-6 shadow-2xl max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-black text-[#0F2952]">📋 今日抽獎兌換紀錄</h3>
+                <button onclick="closeHistoryModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
+            </div>
+            <div id="history-list" class="flex-1 overflow-y-auto space-y-2 my-2 pr-1 text-xs">
+                <!-- 動態產生紀錄 -->
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex gap-2">
+                <button id="clear-history-btn" onclick="clearHistory()" class="hidden flex-1 py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-bold hover:bg-red-50">
+                    清空紀錄
+                </button>
+                <button onclick="closeHistoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">
+                    關閉
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 店員密碼驗證 Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl w-full max-w-xs p-6 shadow-2xl text-center">
+            <h3 class="text-lg font-black text-[#0F2952] mb-1">🔒 店員管理驗證</h3>
+            <p class="text-xs text-slate-500 mb-4">請輸入店員密碼以管理庫存或重設本機抽獎狀態</p>
+            <input id="staff-pin-input" type="password" inputmode="numeric" placeholder="請輸入密碼 (預設 1234)" class="w-full text-center font-extrabold text-lg tracking-widest bg-slate-50 border border-slate-300 rounded-xl py-2.5 mb-4 text-[#0F52BA] focus:outline-none focus:border-[#0F52BA]" />
+            <div class="flex gap-2">
+                <button onclick="closeAuthModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold">取消</button>
+                <button onclick="verifyStaffPin()" class="flex-1 py-2.5 rounded-xl bg-[#0F52BA] text-white text-xs font-bold">確認</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, runTransaction, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * 依據實際數量設定初始庫存 (總計 202 份)：
+         * - 鐵盒小卡收藏組：20 個
+         * - 寶藍應援手帕＋小卡組：65 個 (隨機成員款式、恕不挑款)
+         * - 黑膠唱片造型徽章：27 個
+         * - 金屬開瓶器鑰匙圈：90 個
+         */
+        const DEFAULT_PRIZES = [
+            {
+                id: 'tin_box',
+                name: '鐵盒小卡收藏組',
+                enName: 'SUPER RECORDS TIN CASE SET',
+                desc: '印有 20 週年紀念字樣與成員名單的質感寶藍鐵盒，極具收藏價值！',
+                stock: 20,
+                badge: '人氣收藏',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow">
+                        <rect x="24" y="14" width="72" height="92" rx="12" fill="#D1D5DB" stroke="#6B7280" stroke-width="2"/>
+                        <rect x="28" y="18" width="64" height="84" rx="9" fill="#15438C"/>
+                        <rect x="31" y="21" width="58" height="78" rx="7" fill="none" stroke="#E5C16C" stroke-width="1.5"/>
+                        <text x="60" y="45" text-anchor="middle" fill="#E5C16C" font-size="11" font-weight="900" letter-spacing="0.5">SUPER</text>
+                        <text x="60" y="57" text-anchor="middle" fill="#E5C16C" font-size="10" font-weight="900" letter-spacing="0.5">RECORDS</text>
+                        <line x1="38" y1="67" x2="82" y2="67" stroke="#93C5FD" stroke-width="1" opacity="0.6"/>
+                        <line x1="38" y1="74" x2="82" y2="74" stroke="#93C5FD" stroke-width="1" opacity="0.6"/>
+                        <text x="60" y="90" text-anchor="middle" fill="#FAF6EE" font-size="5" opacity="0.8">20th ANNIVERSARY</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'bandana_card',
+                name: '寶藍應援手帕＋小卡組',
+                enName: 'BANDANA & PHOTOCARD SET',
+                desc: '經典珍珠寶藍色印花方巾手帕，內附官方小卡（※隨機成員款式，恕不挑款）。',
+                stock: 65,
+                badge: '隨機不挑款',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow">
+                        <rect x="18" y="22" width="68" height="68" rx="6" fill="#1352C4" stroke="#0B388C" stroke-width="2"/>
+                        <rect x="23" y="27" width="58" height="58" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+                        <text x="52" y="52" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900" opacity="0.9">SUPER</text>
+                        <text x="52" y="62" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="900" opacity="0.9">RECORDS</text>
+                        <g transform="rotate(8 82 74)">
+                            <rect x="64" y="48" width="36" height="52" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                            <rect x="68" y="52" width="28" height="36" rx="2" fill="#E2E8F0"/>
+                            <circle cx="82" cy="65" r="6" fill="#64748B"/>
+                            <path d="M72 86 C72 76, 92 76, 92 86 Z" fill="#475569"/>
+                            <text x="82" y="95" text-anchor="middle" fill="#0F52BA" font-size="4.5" font-weight="800">RANDOM CARD</text>
+                        </g>
+                    </svg>
+                `
+            },
+            {
+                id: 'vinyl_badge',
+                name: '黑膠唱片造型徽章',
+                enName: 'VINYL RECORD BADGE',
+                desc: '復古黑膠唱片設計搭配寶藍碟心，別在帆布袋或外套上超吸睛！',
+                stock: 27,
+                badge: '展場限定',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow animate-spin-slow">
+                        <circle cx="60" cy="60" r="44" fill="#18181B" stroke="#3F3F46" stroke-width="2"/>
+                        <circle cx="60" cy="60" r="36" fill="none" stroke="#52525B" stroke-width="1" stroke-dasharray="6 4"/>
+                        <circle cx="60" cy="60" r="28" fill="none" stroke="#52525B" stroke-width="1"/>
+                        <circle cx="60" cy="60" r="18" fill="#0F52BA" stroke="#FAF6EE" stroke-width="1.5"/>
+                        <circle cx="60" cy="60" r="5" fill="#FAF6EE"/>
+                        <text x="60" y="34" text-anchor="middle" fill="#E4E4E7" font-size="6" font-weight="700" letter-spacing="1">SUPER RECORDS</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'bottle_opener',
+                name: '金屬開瓶器鑰匙圈',
+                enName: 'METAL BOTTLE OPENER KEYRING',
+                desc: '兼具實用與紀念性的金屬鑰匙圈，掛在隨身包包上隨時展現 E.L.F. 身分！',
+                stock: 90,
+                badge: '實用必收',
+                svg: `
+                    <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow">
+                        <circle cx="60" cy="24" r="11" fill="none" stroke="#9CA3AF" stroke-width="3.5"/>
+                        <path d="M40 50 C40 35, 80 35, 80 50 L84 85 C84 96, 36 96, 36 85 Z" fill="#D1D5DB" stroke="#6B7280" stroke-width="2"/>
+                        <rect x="46" y="72" width="28" height="14" rx="6" fill="#FAF6EE" stroke="#6B7280" stroke-width="1.5"/>
+                        <circle cx="60" cy="52" r="17" fill="#0F52BA" stroke="#9CA3AF" stroke-width="2"/>
+                        <text x="60" y="51" text-anchor="middle" fill="#E5C16C" font-size="5.5" font-weight="900">SUPER</text>
+                        <text x="60" y="58" text-anchor="middle" fill="#E5C16C" font-size="5" font-weight="900">RECORDS</text>
+                    </svg>
+                `
+            }
+        ];
+
+        const STAFF_PIN = '1234';
+        const LOCAL_STORAGE_KEY = 'jiangnan_sj_draw_v1';
+        let prizes = JSON.parse(JSON.stringify(DEFAULT_PRIZES));
+        let drawHistory = [];
+        let isDrawing = false;
+        let isStaffUnlocked = false;
+        let currentUser = null;
+        let db = null;
+        let stateDocRef = null;
+        let userClaimDocRef = null;
+
+        // ================= 本地儲存與雲端雙模式初始化 =================
+        function loadLocalFallback() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (saved.stocks) {
+                        prizes.forEach(p => {
+                            if (typeof saved.stocks[p.id] === 'number') {
+                                p.stock = saved.stocks[p.id];
+                            }
+                        });
+                    }
+                    if (Array.isArray(saved.history)) {
+                        drawHistory = saved.history;
+                    }
+                    if (saved.claimedTicket) {
+                        showClaimedResult(saved.claimedTicket);
+                    }
+                }
+            } catch (e) {
+                console.warn('Local storage read warning:', e);
+            }
+            renderPrizePool();
+        }
+
+        function saveLocalFallback(claimedTicket = undefined) {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                const existing = raw ? JSON.parse(raw) : {};
+                const stocks = {};
+                prizes.forEach(p => { stocks[p.id] = p.stock; });
+                const payload = {
+                    stocks,
+                    history: drawHistory,
+                    claimedTicket: claimedTicket !== undefined ? claimedTicket : existing.claimedTicket
+                };
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('Local storage write warning:', e);
+            }
+        }
+
+        async function initSystem() {
+            // 先載入本地狀態避免白屏
+            loadLocalFallback();
+
+            // 檢查是否有環境內建或自訂的 Firebase 設定
+            let firebaseConfig = null;
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                }
+            } catch (e) {
+                console.warn('Firebase config parse skipped:', e);
+            }
+
+            if (!firebaseConfig) {
+                return; // 外部獨立部署時自動維持本地儲存模式
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'jiangnan-sj-event';
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'eventState', 'main');
+                    userClaimDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'claims', 'sj20');
+
+                    // 監聽全店即時庫存與抽獎紀錄
+                    onSnapshot(stateDocRef, async (snap) => {
+                        if (!snap.exists()) {
+                            const initStocks = {};
+                            DEFAULT_PRIZES.forEach(p => { initStocks[p.id] = p.stock; });
+                            await setDoc(stateDocRef, { stocks: initStocks, history: [] });
+                            return;
+                        }
+                        const data = snap.data();
+                        if (data.stocks) {
+                            prizes.forEach(p => {
+                                if (typeof data.stocks[p.id] === 'number') {
+                                    p.stock = data.stocks[p.id];
+                                }
+                            });
+                        }
+                        if (Array.isArray(data.history)) {
+                            drawHistory = data.history;
+                        }
+                        renderPrizePool();
+                    }, (err) => {
+                        console.warn('Firestore snapshot warning:', err);
+                    });
+
+                    // 監聽本機使用者是否已抽過獎
+                    onSnapshot(userClaimDocRef, (snap) => {
+                        if (snap.exists()) {
+                            showClaimedResult(snap.data());
+                        }
+                    }, (err) => {
+                        console.warn('User claim snapshot warning:', err);
+                    });
+                });
+            } catch (err) {
+                console.warn('Firebase init fallback to local:', err);
+            }
+        }
+
+        // ================= 畫面渲染與抽獎核心邏輯 =================
+        function renderPrizePool() {
+            const grid = document.getElementById('prize-pool-grid');
+            const totalBadge = document.getElementById('total-remaining-badge');
+            const drawBtn = document.getElementById('draw-btn');
+
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let totalRemaining = 0;
+            prizes.forEach(item => {
+                totalRemaining += Math.max(0, item.stock);
+                const isSoldOut = item.stock <= 0;
+
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border transition ${
+                    isSoldOut
+                        ? 'bg-slate-100/80 border-slate-200 opacity-55'
+                        : 'bg-white border-slate-200/90 shadow-sm'
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            isSoldOut ? 'bg-slate-200 text-slate-500' : 'bg-[#0F52BA]/10 text-[#0F52BA]'
+                        }">${isSoldOut ? '已抽完' : item.badge}</span>
+                        <span class="text-xs font-extrabold ${
+                            isSoldOut ? 'text-slate-400' : 'text-amber-700'
+                        }">剩 ${item.stock}</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-800 leading-snug mt-1">${item.name}</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (totalBadge) {
+                totalBadge.textContent = `剩餘總數：${totalRemaining} 份`;
+            }
+
+            if (drawBtn) {
+                if (totalRemaining <= 0) {
+                    drawBtn.disabled = true;
+                    drawBtn.className = 'w-full py-4 px-6 rounded-2xl bg-slate-400 text-white font-bold text-lg cursor-not-allowed flex items-center justify-center gap-2';
+                    drawBtn.innerHTML = '<span>😢 本波官方周邊已全數抽完</span>';
+                } else {
+                    drawBtn.disabled = false;
+                    drawBtn.className = 'w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#0F52BA] to-[#1D6CE0] hover:from-[#0C4296] hover:to-[#1659BD] active:scale-[0.98] text-white font-bold text-lg shadow-lg shadow-blue-900/30 transition-all flex items-center justify-center gap-2';
+                    drawBtn.innerHTML = '<span>✨ 立即開啟寶藍盲盒</span>';
+                }
+            }
+        }
+
+        function pickWeightedPrize(currentStocksMap) {
+            const available = prizes.filter(p => (currentStocksMap[p.id] ?? p.stock) > 0);
+            if (available.length === 0) return null;
+
+            const totalWeight = available.reduce((sum, item) => sum + (currentStocksMap[item.id] ?? item.stock), 0);
+            let randomVal = Math.random() * totalWeight;
+
+            for (const item of available) {
+                const weight = currentStocksMap[item.id] ?? item.stock;
+                if (randomVal < weight) {
+                    return item;
+                }
+                randomVal -= weight;
+            }
+            return available[available.length - 1];
+        }
+
+        function formatNowTime() {
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            return `${month}/${day} ${hour}:${min}`;
+        }
+
+        function generateTicketNo() {
+            return 'SJ' + Math.floor(1000 + Math.random() * 9000);
+        }
+
+        function showClaimedResult(claimData) {
+            const prizeObj = prizes.find(p => p.id === claimData.prizeId) || DEFAULT_PRIZES.find(p => p.id === claimData.prizeId);
+            if (!prizeObj) return;
+
+            document.getElementById('stage-ready').classList.add('hidden');
+            const resultStage = document.getElementById('stage-result');
+            resultStage.classList.remove('hidden');
+
+            document.getElementById('result-visual').innerHTML = prizeObj.svg;
+            document.getElementById('result-title').textContent = prizeObj.name;
+            document.getElementById('result-subtitle').textContent = prizeObj.enName;
+            document.getElementById('result-desc').textContent = prizeObj.desc;
+            document.getElementById('ticket-info').textContent = `兌換編號：#${claimData.ticketNo} ｜ 抽獎時間：${claimData.time}`;
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#0F52BA', '#3B82F6', '#F3D078', '#FFFFFF']
+                });
+            }
+        }
+
+        window.startDraw = async function () {
+            if (isDrawing) return;
+
+            // 檢查本機是否已抽過
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.claimedTicket) {
+                        showClaimedResult(parsed.claimedTicket);
+                        showToast('您已經抽過獎囉！請出示此畫面兌換');
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            const totalAvailable = prizes.reduce((sum, p) => sum + Math.max(0, p.stock), 0);
+            if (totalAvailable <= 0) {
+                showToast('😢 很抱歉，本次官方周邊已全數抽完！');
+                return;
+            }
+
+            isDrawing = true;
+            const boxEl = document.getElementById('mystery-box');
+            const btnEl = document.getElementById('draw-btn');
+            boxEl.classList.remove('animate-float');
+            boxEl.classList.add('animate-shake');
+            btnEl.disabled = true;
+            btnEl.innerHTML = '<span>🎲 正在開啟寶藍盲盒...</span>';
+
+            // 動畫搖晃 1.1 秒增加儀式感
+            await new Promise(resolve => setTimeout(resolve, 1100));
+
+            try {
+                let claimRecord = null;
+
+                if (db && stateDocRef && userClaimDocRef) {
+                    // 雲端交易模式：保證多機不超抽
+                    claimRecord = await runTransaction(db, async (transaction) => {
+                        const stateSnap = await transaction.get(stateDocRef);
+                        const userSnap = await transaction.get(userClaimDocRef);
+
+                        if (userSnap.exists()) {
+                            return userSnap.data();
+                        }
+
+                        const currentData = stateSnap.exists() ? stateSnap.data() : { stocks: {}, history: [] };
+                        const stocksMap = { ...currentData.stocks };
+                        prizes.forEach(p => {
+                            if (typeof stocksMap[p.id] !== 'number') {
+                                stocksMap[p.id] = p.stock;
+                            }
+                        });
+
+                        const chosen = pickWeightedPrize(stocksMap);
+                        if (!chosen) {
+                            throw new Error('OUT_OF_STOCK');
+                        }
+
+                        stocksMap[chosen.id] = Math.max(0, stocksMap[chosen.id] - 1);
+                        const ticket = {
+                            prizeId: chosen.id,
+                            prizeName: chosen.name,
+                            ticketNo: generateTicketNo(),
+                            time: formatNowTime()
+                        };
+
+                        const updatedHistory = [ticket, ...(currentData.history || [])].slice(0, 300);
+                        transaction.set(stateDocRef, { stocks: stocksMap, history: updatedHistory });
+                        transaction.set(userClaimDocRef, ticket);
+                        return ticket;
+                    });
+                } else {
+                    // 本地模式
+                    const stocksMap = {};
+                    prizes.forEach(p => { stocksMap[p.id] = p.stock; });
+                    const chosen = pickWeightedPrize(stocksMap);
+                    if (!chosen) {
+                        throw new Error('OUT_OF_STOCK');
+                    }
+                    chosen.stock = Math.max(0, chosen.stock - 1);
+                    claimRecord = {
+                        prizeId: chosen.id,
+                        prizeName: chosen.name,
+                        ticketNo: generateTicketNo(),
+                        time: formatNowTime()
+                    };
+                    drawHistory.unshift(claimRecord);
+                }
+
+                saveLocalFallback(claimRecord);
+                renderPrizePool();
+                showClaimedResult(claimRecord);
+                triggerConfetti();
+            } catch (err) {
+                if (err.message === 'OUT_OF_STOCK') {
+                    showToast('😢 剛剛最後一份周邊已被抽走囉！');
+                } else {
+                    console.error('Draw error:', err);
+                    showToast('連線忙碌中，請再試一次！');
+                }
+                renderPrizePool();
+            } finally {
+                boxEl.classList.remove('animate-shake');
+                boxEl.classList.add('animate-float');
+                isDrawing = false;
+            }
+        };
+
+        // ================= 提示訊息框 =================
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-msg');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ================= 店員後台密碼與庫存管理 =================
+        window.openSettingsModal = function () {
+            if (isStaffUnlocked) {
+                renderSettingsModalContent();
+            } else {
+                document.getElementById('staff-pin-input').value = '';
+                document.getElementById('auth-modal').classList.remove('hidden');
+            }
+        };
+
+        window.closeAuthModal = function () {
+            document.getElementById('auth-modal').classList.add('hidden');
+        };
+
+        window.closeSettingsModal = function () {
+            document.getElementById('settings-modal').classList.add('hidden');
+        };
+
+        window.verifyStaffPin = function () {
+            const pin = document.getElementById('staff-pin-input').value.trim();
+            if (pin !== STAFF_PIN) {
+                showToast('❌ 密碼錯誤！請輸入店員管理密碼');
+                return;
+            }
+            isStaffUnlocked = true;
+            closeAuthModal();
+            renderSettingsModalContent();
+        };
+
+        function renderSettingsModalContent() {
+            const list = document.getElementById('settings-list');
+            list.innerHTML = '';
+
+            prizes.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200';
+                row.innerHTML = `
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">${item.name}</div>
+                        <div class="text-[11px] text-slate-400">初始設定：${DEFAULT_PRIZES[idx].stock} 份</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="adjustTempStock(${idx}, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">-</button>
+                        <input id="stock-input-${idx}" type="number" min="0" value="${item.stock}" class="w-12 text-center font-extrabold text-sm bg-white border border-slate-300 rounded-lg py-1 text-[#0F52BA]" />
+                        <button onclick="adjustTempStock(${idx}, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">+</button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            // 店員快捷操作區：解除單機鎖定 + 測試後一鍵全部重置
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'pt-2 space-y-2';
+            actionsDiv.innerHTML = `
+                <button onclick="unlockCurrentDevice()" class="w-full py-2.5 px-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold hover:bg-amber-100">
+                    🔓 解除本支手機抽獎鎖定（供同行友人代抽）
+                </button>
+                <button onclick="resetAllForLaunch()" class="w-full py-2.5 px-3 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs font-bold hover:bg-red-100">
+                    🧹 測試完成！一鍵恢復初始庫存並清空紀錄
+                </button>
+            `;
+            list.appendChild(actionsDiv);
+
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        window.adjustTempStock = function (idx, delta) {
+            const input = document.getElementById(`stock-input-${idx}`);
+            if (!input) return;
+            const val = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+            input.value = val;
+        };
+
+        window.resetDefaultStock = function () {
+            DEFAULT_PRIZES.forEach((item, idx) => {
+                const input = document.getElementById(`stock-input-${idx}`);
+                if (input) input.value = item.stock;
+            });
+            showToast('已填入預設數量，請按「儲存庫存設定」生效');
+        };
+
+        window.saveSettings = async function () {
+            const newStocks = {};
+            prizes.forEach((item, idx) => {
+                const input = document.getElementById(`stock-input-${idx}`);
+                const val = Math.max(0, parseInt(input.value, 10) || 0);
+                item.stock = val;
+                newStocks[item.id] = val;
+            });
+
+            saveLocalFallback();
+            if (db && stateDocRef) {
+                await setDoc(stateDocRef, { stocks: newStocks }, { merge: true });
+            }
+
+            renderPrizePool();
+            closeSettingsModal();
+            showToast('✅ 門市庫存數量已更新！');
+        };
+
+        // 測試完成後，一鍵將庫存恢復為 20/65/27/90、清空所有抽獎紀錄，並解除本機鎖定
+        window.resetAllForLaunch = async function () {
+            const initialStocks = {};
+            prizes.forEach((item, idx) => {
+                item.stock = DEFAULT_PRIZES[idx].stock;
+                initialStocks[item.id] = DEFAULT_PRIZES[idx].stock;
+            });
+            drawHistory = [];
+
+            saveLocalFallback(null);
+            if (db && stateDocRef) {
+                await setDoc(stateDocRef, { stocks: initialStocks, history: [] });
+            }
+            if (db && userClaimDocRef) {
+                await deleteDoc(userClaimDocRef);
+            }
+
+            renderPrizePool();
+            document.getElementById('stage-result').classList.add('hidden');
+            document.getElementById('stage-ready').classList.remove('hidden');
+            closeSettingsModal();
+            showToast('🎉 已恢復 202 份初始庫存並清空所有測試紀錄！');
+        };
+
+        window.unlockCurrentDevice = async function () {
+            saveLocalFallback(null);
+            if (db && userClaimDocRef) {
+                await deleteDoc(userClaimDocRef);
+            }
+            document.getElementById('stage-result').classList.add('hidden');
+            document.getElementById('stage-ready').classList.remove('hidden');
+            closeSettingsModal();
+            showToast('🔓 已解除本支手機的抽獎鎖定，可進行下一位抽獎！');
+        };
+
+        // ================= 抽獎紀錄功能 =================
+        window.openHistoryModal = function () {
+            const list = document.getElementById('history-list');
+            const clearBtn = document.getElementById('clear-history-btn');
+            if (isStaffUnlocked) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (drawHistory.length === 0) {
+                list.innerHTML = '<div class="text-center text-slate-400 py-8">目前尚無抽獎紀錄</div>';
+            } else {
+                list.innerHTML = drawHistory.map((record) => `
+                    <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-bold text-slate-700">${record.ticketNo ? `[#${record.ticketNo}] ` : ''}${record.prizeName}</span>
+                        <span class="text-slate-400">${record.time}</span>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('history-modal').classList.remove('hidden');
+        };
+
+        window.clearHistory = async function () {
+            drawHistory = [];
+            saveLocalFallback();
+            if (db && stateDocRef) {
+                await setDoc(stateDocRef, { history: [] }, { merge: true });
+            }
+            openHistoryModal();
+            showToast('已清空抽獎紀錄');
+        };
+
+        window.closeHistoryModal = function () {
+            document.getElementById('history-modal').classList.add('hidden');
+        };
+
+        // 啟動系統
+        initSystem();
+    </script>
+</body>
+</html>
